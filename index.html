@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reinier Dacayo | Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <section id="register-page" class="auth-container">
+        <div class="auth-box">
+            <h2>Create Account</h2>
+            <input type="text" id="reg-user" placeholder="Username">
+            <input type="password" id="reg-pass" placeholder="Password">
+            <button onclick="register()">Register Now</button>
+            <p class="switch">Already have an account? <a href="#" onclick="showPage('login-page')">Login here</a></p>
+        </div>
+    </section>
+
+    <section id="login-page" class="auth-container" style="display: none;">
+        <div class="auth-box">
+            <h2>Welcome</h2>
+            <input type="text" id="login-user" placeholder="Username">
+            <input type="password" id="login-pass" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p class="switch">No account? <a href="#" onclick="showPage('register-page')">Register here</a></p>
+        </div>
+    </section>
+
+    <main id="main-content" style="display: none;">
+        
+        <header>
+            <div class="profile-wrapper">
+                <img src="profile.jpg" alt="Reinier" class="profile-pic" 
+                     onerror="this.src='https://ui-avatars.com/api/?name=Reinier+Dacayo&background=3498db&color=fff&size=180';">
+            </div>
+            <h1>Reinier Dacayo</h1>
+            <p id="typing"></p>
+            
+            <nav>
+                <a href="#about">About</a>
+                <a href="#stories">Stories</a>
+                <a href="#classes">Classes</a>
+                <a href="#friends">Friends</a>
+                <a href="#quiz">Quiz</a>
+                <a href="#movies">Movies</a>
+                <a onclick="logout()" class="logout" style="cursor:pointer;">Logout</a>
+            </nav>
+        </header>
+
+        <section class="container-box" id="about">
+            <h2>About Me</h2>
+            <p>I am <strong>Reinier Dacayo</strong>, an IT student from Our Lady of the Sacred Heart College of Guimba passionate about technology and software development. I value respect, hard work, and continuous learning.</p>
+        </section>
+
+        <section class="container-box" id="stories">
+            <h2>My Stories</h2>
+            <div class="story-timeline">
+                <div class="story-item">
+                    <span class="story-date">2023</span>
+                    <h3>The Journey Starts</h3>
+                    <p>Enrolled in IT and discovered my love for logic and how computers work.</p>
+                </div>
+                <div class="story-item">
+                    <span class="story-date">2024</span>
+                    <h3>Coding Era</h3>
+                    <p>Started building web projects and exploring different programming languages.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-box" id="classes">
+            <h2>My Classes</h2>
+            <div class="class-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; text-align: center; border: 1px solid rgba(52, 152, 219, 0.2);">
+                    <p style="font-size: 1.5rem;">💻</p>
+                    <h4>Programming</h4>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; text-align: center; border: 1px solid rgba(52, 152, 219, 0.2);">
+                    <p style="font-size: 1.5rem;">🌐</p>
+                    <h4>Web Systems</h4>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; text-align: center; border: 1px solid rgba(52, 152, 219, 0.2);">
+                    <p style="font-size: 1.5rem;">💾</p>
+                    <h4>Database</h4>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-box" id="friends">
+            <h2>Friends</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 10px;">👤 Luke Jansen Arciaga</li>
+                <li>👤 Jm Dacayo</li>
+            </ul>
+        </section>
+
+        <section class="container-box" id="quiz">
+            <h2>IT Quiz</h2>
+            <div id="quiz-container">
+                <p id="question-text" style="margin-bottom: 20px; font-weight: 600; font-size: 1.1rem; color: #3498db;"></p>
+                <div id="options-container"></div>
+            </div>
+            <div id="result-container" style="display: none; text-align: center;">
+                <h3 id="score-text"></h3>
+                <button onclick="restartQuiz()">Restart Quiz</button>
+            </div>
+        </section>
+
+        <section class="container-box" id="movies">
+            <h2>Favorite Movies</h2>
+            <div class="movies-list">
+                <div class="movie-row">
+                    <div class="movie-info">
+                        <span class="movie-icon">🎬</span>
+                        <div class="movie-details">
+                            <h4>Spider-Man: Homecoming</h4>
+                            <p>Action • Adventure</p>
+                        </div>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=rk-dOzitBkk" target="_blank" class="watch-btn">Watch</a>
+                </div>
+                <div class="movie-row">
+                    <div class="movie-info">
+                        <span class="movie-icon">🎬</span>
+                        <div class="movie-details">
+                            <h4>Inception</h4>
+                            <p>Sci-Fi • Action</p>
+                        </div>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=YoHD9XEInc0" target="_blank" class="watch-btn">Watch</a>
+                </div>
+                <div class="movie-row">
+                    <div class="movie-info">
+                        <span class="movie-icon">🎬</span>
+                        <div class="movie-details">
+                            <h4>Fast & Furious 9</h4>
+                            <p>Action • Crime</p>
+                        </div>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=fEE4ROMSgVw" target="_blank" class="watch-btn">Watch</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

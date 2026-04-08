@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Projects</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+<a href="register.html">Register</a>
+</nav>
+
+<div class="container">
+
+<h1>My Projects</h1>
+
+<button onclick="toggleProjects()">Show / Hide Projects</button>
+
+<div id="projectsSection">
+
+<div class="project-card">
+<h3>Portfolio Website</h3>
+<p>A website that displays my skills and projects.</p>
+</div>
+
+<div class="project-card">
+<h3>Calculator App</h3>
+<p>A simple calculator built using JavaScript.</p>
+</div>
+
+<div class="project-card">
+<h3>Student Registration Form</h3>
+<p>A form with validation using JavaScript.</p>
+</div>
+
+<script>
+
+let user = localStorage.getItem("username");
+
+if(!user){
+alert("You must login first.");
+window.location.href="login.html";
+}
+
+</script>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
